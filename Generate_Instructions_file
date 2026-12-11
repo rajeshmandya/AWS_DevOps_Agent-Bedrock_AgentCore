@@ -1,0 +1,46 @@
+Review the existing AWS DevOps Agent repository and the attached Excel sheet containing the PI/PySI CloudWatch alarm inventory.
+
+Create a comprehensive master `instructions.md` file that provides alarm-specific investigation instructions for the AWS DevOps Agent.
+
+Follow these requirements:
+
+1. Use the existing Excel sheet as the authoritative source for alarm names, descriptions and severity.
+2. Do not perform a new AWS alarm discovery or inventory collection.
+3. Cover every PI/PySI alarm listed in the Excel sheet.
+4. Exclude module-generated alarms for now.
+5. Define focused investigation instructions for each alarm, including:
+   - Alarm identification criteria.
+   - Alarm purpose.
+   - Relevant AWS services and resources.
+   - Required CloudWatch metrics.
+   - Relevant CloudWatch log groups.
+   - Relevant CloudTrail events, where applicable.
+   - Step-by-step investigation procedure.
+   - Potential root causes and how to validate them.
+   - Evidence collection requirements.
+   - Investigation boundaries.
+   - Investigation stopping criteria.
+   - Recommended mitigation actions.
+6. Define a master alarm-to-investigation mapping so the agent selects the appropriate investigation procedure based on the incoming alarm.
+7. Prevent unnecessary exploration of unrelated AWS resources, services and logs.
+8. Ensure investigations remain within the affected client, AWS account, region, application and environment.
+9. Optimize investigation time, token consumption and operational cost.
+10. Require evidence-backed conclusions. Do not allow the agent to fabricate root causes when sufficient evidence is unavailable.
+11. Define a consistent RCA output structure compatible with the existing RCA HTML email template.
+12. Keep all investigations read-only. Do not execute remediation or modify AWS resources.
+13. Reuse existing custom skills, utilities and configuration wherever applicable.
+14. Do not hardcode client-specific resource names, account IDs or log group names.
+15. Clearly identify any missing monitoring capabilities, permissions or configuration dependencies.
+16. Review the existing agent skill implementation and verify how the instruction file will be consumed by the agent.
+
+Before implementation, provide:
+
+- A summary of all alarms identified in the Excel sheet.
+- Proposed alarm categories.
+- Alarm-to-investigation mapping.
+- Proposed structure of the master instructions file.
+- Missing information and dependencies.
+
+After the review, generate the complete `instructions.md` file.
+
+Do not modify the existing Lambda functions, Step Functions, Terraform modules or production workflows without approval.

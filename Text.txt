@@ -1,0 +1,17 @@
+Team, I had a discussion with Mahesh today regarding our AWS DevOps Agent initiative.
+
+So far, we have been working mainly from the SRE perspective, focusing on automated investigations, RCA generation, custom skills, and governance and security testing.
+
+Now, Mahesh wants us to take this one step further and involve the App Dev team.
+
+The idea is to give them a quick demo of what we have implemented so far, understand whether the information we are providing is sufficient for their troubleshooting, and identify what additional capabilities would help them.
+
+For example, there could be scenarios where the existing application logs and infrastructure metrics are not sufficient to identify the actual root cause. We need to understand those gaps from App Dev rather than making assumptions ourselves.
+
+If they identify database-level diagnostics or any other additional capabilities as useful, we can document those requirements along with the security considerations and take them through the appropriate approval process.
+
+Before scheduling the demo, I would like us to connect internally, review our readiness, identify the use cases, consolidate the testing results, and prepare the discussion points.
+
+We should also make sure that we record the session, capture their feedback, and circulate the minutes of the meeting with clear next steps.
+
+Let's work together on this and come up with a proper execution plan.

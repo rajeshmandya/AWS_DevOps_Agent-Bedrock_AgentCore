@@ -15,3 +15,29 @@ Before scheduling the demo, I would like us to connect internally, review our re
 We should also make sure that we record the session, capture their feedback, and circulate the minutes of the meeting with clear next steps.
 
 Let's work together on this and come up with a proper execution plan.
+
+
+===============================================
+
+
+- AWS DevOps Agent – Governance & Security: Performed negative testing in PERF, focusing on cross-account access restrictions, unauthorized database access, PII protection and prompt injection scenarios.
+- AWS DevOps Agent – Custom Skill Files: Optimized global instructions, created two additional custom skill files, worked on validation and reviewed upcoming alert investigation scenarios.
+- AWS DevOps Agent – App Dev Collaboration: Participated in the demonstration, discussed value-add opportunities, captured feedback and reviewed SDLC and governance requirements.
+- AWS DevOps Agent – Santander Onboarding: Collaborated with the team on deployment readiness, Terraform imports, resource tagging, Parameter Store and Secrets Manager configurations.
+- Origin SIT & PROD Decommissioning: Coordinated change approvals, moved the CR to Scheduled status, reviewed CI retirement requirements and coordinated the execution handover.
+- BNP PennyMac SFTP Integration: Coordinated SSH key configuration, obtained VPC details, performed connectivity troubleshooting and identified IP whitelisting dependencies.
+- Regular SRE Operations: Supported BOK incident recovery, STPM heartbeat alarm testing, CyberArk access requirements and operational alert investigations.
+- AWS Bedrock AgentCore: Continued learning and exploring potential integration opportunities and AI-driven SRE use cases.
+
+
+
+
+- AWS DevOps Agent – Planning & Ownership: Consolidate critical and high-severity alerts requiring custom skill files, assign ownership and establish development timelines.
+- AWS DevOps Agent – Skill File Development: Complete validation of existing skill files, develop additional skill files and standardize development and testing practices.
+- AWS DevOps Agent – Governance & Security: Continue security testing, document validation results and improve RCA accuracy and investigation quality.
+- AWS DevOps Agent – Santander Onboarding: Support Terraform changes, resource imports, pipeline configurations, deployment readiness and end-to-end validation.
+- App Dev Collaboration & Value Addition: Consolidate demo feedback, identify additional use cases and establish appropriate testing, governance and deployment practices.
+- BNP PennyMac SFTP Integration: Identify outbound IPs, coordinate whitelisting, confirm SSH key installation and complete end-to-end connectivity testing.
+- Origin SIT & PROD Decommissioning: Verify execution completion, follow up on CI retirement and document remaining cleanup activities.
+- AWS Bedrock AgentCore: Continue technical exploration, identify practical SRE use cases and prepare a high-level POC implementation approach.
+- Regular SRE Operations: Continue operational support, incident management, proactive monitoring and identification of automation opportunities.

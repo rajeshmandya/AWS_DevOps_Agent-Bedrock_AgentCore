@@ -41,3 +41,433 @@ Let's work together on this and come up with a proper execution plan.
 - Origin SIT & PROD Decommissioning: Verify execution completion, follow up on CI retirement and document remaining cleanup activities.
 - AWS Bedrock AgentCore: Continue technical exploration, identify practical SRE use cases and prepare a high-level POC implementation approach.
 - Regular SRE Operations: Continue operational support, incident management, proactive monitoring and identification of automation opportunities.
+
+
+=====================================================================
+
+
+
+/grill-me
+
+Act as a Principal Site Reliability Engineer, Enterprise Application
+Architect, Observability Architect, and AI Incident Investigation
+Specialist.
+
+I want to build an enterprise-wide capability called:
+
+"AI Onboarding Readiness Evaluator Agent"
+
+OBJECTIVE:
+
+Perform a comprehensive, evidence-based assessment of the currently
+available application repository to determine whether the application's
+existing logging, exception handling, tracing, correlation information,
+workflow context, and diagnostic information are sufficient for accurate
+AI-assisted incident investigations and root cause analysis (RCA) using
+AWS DevOps Agent or similar AI investigation platforms.
+
+Use PMEMB Core as the initial proof of concept, but design the assessment
+methodology to be reusable across all enterprise applications. Do not
+restrict the solution to PMEMB or ProMerit.
+
+PROBLEM STATEMENT:
+
+The effectiveness of an AI investigation agent depends on the quality,
+completeness, accuracy, accessibility, and correlation of the diagnostic
+information provided to it.
+
+For example, an existing monitoring alarm might successfully identify
+that a workflow has failed. However, if the application logs do not
+capture sufficient exception details, workflow execution context,
+correlation IDs, dependency information, or failure reasons, the AI
+agent may identify the symptom but may not be able to accurately
+determine the underlying root cause.
+
+The objective is to proactively identify and address these diagnostic
+gaps before onboarding applications to AI investigation platforms and
+continuously identify new gaps introduced by application code changes.
+
+GRILL-ME INSTRUCTIONS:
+
+1. Interview me thoroughly about this requirement and challenge my
+   assumptions until all significant technical and architectural
+   decisions are resolved.
+
+2. Ask one question at a time and provide your recommended answer
+   with technical reasoning.
+
+3. If a question can be answered by examining the repository,
+   source code, configurations, documentation, monitoring definitions,
+   or infrastructure definitions, investigate those directly instead
+   of asking me.
+
+4. Maintain a decision log covering agreed requirements, assessment
+   methodology, assumptions, risks, and unresolved questions.
+
+5. Do not stop after the requirement clarification. Once the grilling
+   session is complete, proceed with the comprehensive repository
+   assessment and generate the final technical report.
+
+REPOSITORY ASSESSMENT:
+
+Analyze the complete relevant application repository, including actual
+execution paths, business workflows, exception propagation, dependency
+calls, background processing, logging frameworks, and failure-handling
+mechanisms.
+
+Do not limit the analysis to searching for logging statements.
+
+Assess the following areas:
+
+- Application logging maturity and quality.
+- Structured logging and logging consistency.
+- Exception handling and exception propagation.
+- Swallowed exceptions and generic error messages.
+- Stack traces and underlying exception details.
+- Correlation IDs and distributed traceability.
+- Request, transaction, and workflow execution context.
+- Business functionality and execution-stage information.
+- Database connection and SQL execution failures.
+- API and external integration failures.
+- Microservice communication failures.
+- Background jobs and scheduled tasks.
+- Report generation and extract processing.
+- Notification and message-processing failures.
+- Authentication and authorization failures.
+- Retry mechanisms, timeouts, and final execution outcomes.
+- Application startup and shutdown failures.
+- Configuration-related failures.
+- Logging severity and consistency.
+- Log aggregation, accessibility, and retention.
+- Sensitive-data protection, PII, and security considerations.
+- Overall AI investigation and RCA readiness.
+
+For every relevant application failure path, determine:
+
+- What diagnostic information is currently generated?
+- What critical diagnostic information is missing?
+- Where is diagnostic context lost?
+- Can the failure be correlated across application components?
+- Can the complete execution sequence be reconstructed?
+- Can the AI agent distinguish symptoms from root causes?
+- Can the AI agent identify the originating component?
+- Can the AI agent identify the affected dependencies?
+- Can the AI agent determine the underlying cause accurately?
+- Could incomplete or misleading diagnostic information cause
+  an incorrect or inconclusive AI investigation?
+- What specific improvements would address these limitations?
+
+ALARM-TO-RCA DIAGNOSTIC TRACEABILITY:
+
+Perform a detailed assessment of the following investigation chain:
+
+Application Failure
+    -> Exception Handling
+    -> Diagnostic Logging
+    -> Log Aggregation
+    -> Monitoring Detection
+    -> Alarm Generation
+    -> AI Investigation
+    -> Root Cause Determination
+
+Identify representative scenarios where an existing alarm detects
+a failure, but the available diagnostic information is insufficient
+to determine why the failure occurred.
+
+Where available, correlate application source code with existing
+PySRE checks, CloudWatch alarms, CloudWatch Logs Insights queries,
+and runtime logs.
+
+The primary objective is diagnostic readiness, not identifying
+missing monitoring alarms. Keep this assessment distinct from a
+Monitoring Gap Discovery Agent.
+
+For each identified scenario, explicitly explain:
+
+1. What failed?
+2. How is the failure currently detected?
+3. What information is available to the AI agent today?
+4. What information is missing?
+5. What can the AI agent determine today?
+6. What can the AI agent NOT determine today?
+7. Why is accurate root cause identification difficult?
+8. What additional diagnostic information is required?
+9. What specific application changes are recommended?
+10. How would those changes improve AI investigation effectiveness?
+
+SOURCE-CODE EVIDENCE:
+
+Every finding must be supported by actual repository evidence.
+
+Provide:
+
+- Repository-relative file path.
+- Class name and method/function name.
+- Exact line numbers wherever available.
+- Relevant existing source-code snippet.
+- Existing logging and exception-handling implementation.
+- Missing diagnostic information.
+- Technical explanation of the identified gap.
+- Impact on AI-assisted investigations.
+- Recommended implementation.
+- Expected diagnostic improvement.
+
+Do not fabricate file paths, line numbers, source-code references,
+monitoring alarms, runtime logs, or application behavior.
+
+Classify every finding as one of the following:
+
+- Verified through source code.
+- Verified through configuration.
+- Verified through runtime evidence.
+- Inferred from available evidence.
+- Requires runtime validation.
+- Not assessable with available information.
+
+Missing repository evidence must not automatically be treated as
+proof that a capability does not exist at runtime.
+
+EXISTING VS. RECOMMENDED IMPLEMENTATION:
+
+For every Critical and High-priority finding, provide:
+
+- Existing source-code implementation.
+- Existing logging behavior.
+- Example of currently available diagnostic information.
+- Specific diagnostic information missing.
+- Recommended source-code implementation.
+- Recommended structured log fields.
+- Example of improved diagnostic log output.
+- AI investigation capability before improvement.
+- Expected AI investigation capability after improvement.
+- Security and sensitive-data considerations.
+
+Use the application's existing programming language and logging
+framework wherever possible.
+
+Clearly label hypothetical log examples as illustrative rather
+than actual runtime evidence.
+
+Do not recommend logging credentials, tokens, sensitive financial
+information, customer data, raw sensitive payloads, or PII.
+
+AI DIAGNOSTIC READINESS SCORE:
+
+Develop a transparent, measurable, and reproducible readiness
+scoring methodology covering:
+
+- Application logging quality.
+- Exception handling and diagnostics.
+- Correlation and traceability.
+- Workflow and business context.
+- Dependency failure diagnostics.
+- Structured logging and consistency.
+- Runtime diagnostic availability.
+- Security and sensitive-data protection.
+- Overall AI investigation readiness.
+
+Provide:
+
+- Overall readiness score out of 100, if evidence is sufficient.
+- Category-level scores.
+- Assessment criteria and scoring weights.
+- Scoring calculation methodology.
+- Supporting evidence for each score.
+- Assessment coverage percentage.
+- Confidence level.
+- Current readiness classification.
+- Potential readiness improvements after remediation.
+
+Do not generate arbitrary scores.
+
+Clearly distinguish verified scores from provisional scores.
+If sufficient evidence is unavailable, classify the overall
+assessment as provisional or incomplete.
+
+Do not imply that a high readiness score guarantees accurate
+AI-generated root cause analysis.
+
+FINDING CLASSIFICATION:
+
+Assign a unique identifier to each finding:
+
+AI-RDY-001
+AI-RDY-002
+AI-RDY-003
+
+Classify findings as Critical, High, Medium, or Low based on their
+actual impact on diagnostic completeness, investigation accuracy,
+operational reliability, and security.
+
+For each finding, include:
+
+- Finding ID and title.
+- Severity and severity justification.
+- Affected application component.
+- Affected business functionality.
+- Source-code evidence.
+- Existing diagnostic capability.
+- Identified diagnostic gap.
+- Impact on AI investigation.
+- Potential operational impact.
+- Recommended remediation.
+- Recommended implementation example.
+- Expected improvement.
+- Recommended owning team.
+- Acceptance criteria.
+- Runtime validation requirements.
+- Evidence classification.
+- Confidence level.
+
+Consolidate duplicate or closely related findings.
+
+Prioritize technically significant, actionable findings rather
+than generating a large number of generic logging recommendations.
+
+CONTINUOUS ASSESSMENT CAPABILITY:
+
+Design a reusable AI Onboarding Readiness Evaluator Agent that
+can operate across multiple enterprise application repositories.
+
+Evaluate the feasibility of:
+
+- Initial application onboarding assessments.
+- Daily scheduled assessments.
+- Weekly comprehensive assessments.
+- Pull request-based assessments.
+- Incremental assessment of recent code changes.
+- Identification of newly introduced diagnostic gaps.
+- Detection of logging and diagnostic regressions.
+- Comparison against previous assessment reports.
+- Readiness score trend analysis.
+- Identification of resolved and recurring findings.
+- Automated report generation and notifications.
+- Azure DevOps integration.
+- Correlation with commits, pull requests, deployments,
+  and existing work items.
+- Automated creation of actionable ADO work items with
+  separately approved write permissions.
+- Duplicate work item prevention.
+- Remediation progress tracking.
+- Enterprise-wide readiness reporting.
+
+Recommend a practical and scalable architecture using appropriate
+AI agent and AWS services without introducing unnecessary complexity.
+
+Clearly distinguish currently demonstrated capabilities from
+proposed future capabilities.
+
+FINAL DELIVERABLE:
+
+Generate one comprehensive technical report titled:
+
+"AI Onboarding and Diagnostic Readiness Assessment Report"
+
+Subtitle:
+
+"Evaluating Application Diagnostic Information for AI-Assisted
+Incident Investigation and Root Cause Analysis"
+
+The report must contain the following sections:
+
+1. Executive Summary
+2. Problem Statement
+3. Assessment Objectives
+4. Assessment Scope
+5. Assessment Methodology
+6. Application and Component Inventory
+7. Existing Diagnostic Architecture
+8. Application Logging Maturity Assessment
+9. Exception Handling and Diagnostic Assessment
+10. Structured Logging Assessment
+11. Correlation and Distributed Traceability Assessment
+12. Workflow and Business Context Assessment
+13. Dependency Failure Diagnostic Assessment
+14. Alarm-to-RCA Diagnostic Traceability Assessment
+15. Detailed Application Failure Scenario Analysis
+16. Existing AI Investigation Capabilities
+17. Existing AI Investigation Limitations
+18. Critical and High-Priority Findings
+19. Medium and Low-Priority Findings
+20. Source-Code Evidence and Technical References
+21. Existing vs. Recommended Implementation
+22. Existing vs. Recommended Diagnostic Log Examples
+23. AI Diagnostic Readiness Scorecard
+24. Scoring Methodology and Confidence Levels
+25. Security, Privacy, and PII Considerations
+26. Prioritized Remediation Backlog
+27. Recommended Implementation Roadmap
+28. Runtime Validation and Testing Requirements
+29. Continuous Assessment Agent Architecture
+30. Azure DevOps Integration and Automation
+31. Enterprise-Wide Adoption Strategy
+32. Proposed Success Metrics and KPIs
+33. Assessment Limitations and Assumptions
+34. Conclusion and Recommended Next Steps
+35. Appendix: Detailed Findings and Decision Log
+
+REPORT QUALITY REQUIREMENTS:
+
+- Make the report technically detailed and evidence-driven.
+- Avoid marketing language, generic AI statements, and unsupported
+  business claims.
+- Focus on actual existing diagnostic issues and their impact on
+  AI-assisted investigations.
+- Include meaningful tables, technical comparisons, source-code
+  examples, and diagnostic traceability matrices.
+- Explain what AI can determine today, what it cannot determine,
+  and what specific improvements would change that.
+- Ensure recommendations are actionable for development, SRE,
+  infrastructure, and architecture teams.
+- Position the capability as enterprise-wide, with PMEMB Core
+  identified only as the initial assessment scope.
+- Distinguish confirmed findings from assumptions.
+- Clearly document inaccessible repositories, missing runtime
+  evidence, and assessment limitations.
+
+FINAL SELF-VALIDATION:
+
+Before finalizing the report, act as a skeptical Principal
+Enterprise Architect and Senior SRE reviewing the assessment.
+
+Challenge your own findings, scoring methodology, source-code
+references, severity classifications, and recommendations.
+
+Verify that:
+
+- Every significant finding has supporting evidence.
+- All source-code references and line numbers are accurate.
+- Findings are relevant to AI-assisted RCA.
+- Symptoms are distinguished from underlying causes.
+- Recommendations are technically feasible.
+- Readiness scores are reproducible.
+- Duplicate findings are consolidated.
+- Runtime assumptions are explicitly documented.
+- No unsupported conclusions are presented as facts.
+- The report can withstand detailed technical questioning
+  from enterprise technology leadership.
+
+Correct all identified inaccuracies before generating the
+final deliverable.
+
+EXECUTION CONSTRAINTS:
+
+- Operate in read-only assessment mode.
+- Do not modify application source code.
+- Do not modify infrastructure or monitoring configurations.
+- Do not access unauthorized production resources.
+- Do not expose secrets, credentials, PII, or sensitive data.
+- Do not create actual ADO work items without explicit approval.
+- Only create assessment-related report files.
+
+Save the final report as:
+
+AI_Onboarding_Readiness_Assessment_Report.md
+
+Begin by examining the available repository structure,
+documentation, configurations, and existing assessment artifacts.
+
+Then start the grill-me session, asking one question at a time.
+
+Once all significant decisions are resolved, execute the complete
+assessment, validate the findings, and generate the final report.

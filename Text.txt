@@ -1,3 +1,35 @@
+
+====================================================================================================
+
+Hi Kevin/Scott,
+
+We have been receiving recurring CloudWatch alerts for the TCB DDA Balance microservice in both PROD and SIT since yesterday, with approximately seven alerts in PROD today.
+
+Travis, Oksana and I had a discussion and reviewed the current and historical CloudWatch logs. Below are our findings:
+
+- The DDA microservice is receiving HTTP 404 – Not Found responses.
+- We confirmed that both PROD and SIT are targeting their respective API endpoints correctly.
+- No recent application releases or configuration changes were reported on our side.
+- We suspect an invalid/inactive account, incorrect account mapping, or a potential change in TCB's API behavior.
+- The application microservice messages do not provide sufficient details to correlate the failure with the originating payment transaction.
+
+Could you please help us investigate and clarify the following?
+
+- How can we correlate the failed DDA request with the originating payment transaction?
+- What does account status `0` represent?
+- Is HTTP 404 an expected response for an invalid or inactive account?
+- Is the application handling this response as expected, or does it require a code fix?
+- Is there any business impact on the payment or downstream workflows?
+
+We have shared the relevant PROD error logs above for your reference. Travis is also coordinating with TCB to gather further information.
+
+Please review and share your findings.
+
+
+
+====================================================================================================
+
+
 Team, I had a discussion with Mahesh today regarding our AWS DevOps Agent initiative.
 
 So far, we have been working mainly from the SRE perspective, focusing on automated investigations, RCA generation, custom skills, and governance and security testing.
